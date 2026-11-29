@@ -5,9 +5,7 @@
 > [Rainbow Enchantment Glint](https://modrinth.com/resourcepack/rainbow-enchantment-glint)
 > (MIT). Not endorsed by the original author.
 
-Makes all enchanted items glint with rainbow.
-
-This pack makes all enchanted items glint with Rainbow.
+This pack makes all enchanted items glint with rainbow.
 
 <iframe width="1916" height="778" src="https://www.youtube.com/embed/CvB8_CiH9aY" title="Armor (v1.1)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 <iframe width="1916" height="778" src="https://www.youtube.com/embed/_4F8_Er8jXE" title="Some items (v1.1)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
