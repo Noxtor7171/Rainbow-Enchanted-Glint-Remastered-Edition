@@ -1,0 +1,16 @@
+Rainbow Enchanted Glint — Remastered Edition
+============================================
+
+Derived from Rainbow Enchantment Glint by the original Modrinth author,
+https://modrinth.com/resourcepack/rainbow-enchantment-glint (MIT licence).
+
+Substantive changes in this fork:
+
+  * version ranges split into two branches: `1.6.1-1.21.8` and `main`
+    (`1.21.9-26.3`);
+  * pack formats and version metadata updated for those ranges;
+  * added `enchanted_glint_armor.png` (with vanilla `blur: true` .mcmeta) for
+    1.21.5+, where Mojang renamed `enchanted_glint_entity.png`;
+  * author's own icon in both branches.
+
+The original author does not endorse or sponsor this fork.
