@@ -7,8 +7,10 @@
 
 This pack makes all enchanted items glint with rainbow.
 
-<iframe width="1916" height="778" src="https://www.youtube.com/embed/CvB8_CiH9aY" title="Armor (v1.1)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-<iframe width="1916" height="778" src="https://www.youtube.com/embed/_4F8_Er8jXE" title="Some items (v1.1)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+Demo videos from the original pack:
+
+- [Armor](https://youtu.be/CvB8_CiH9aY)
+- [Some items](https://youtu.be/_4F8_Er8jXE)
 
 ## Branches
 
