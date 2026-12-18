@@ -68,17 +68,18 @@ def main():
         else:
             b = snap(dst)
         dst = src / new_name
-        pm = dst / 'pack.mcmeta'
+        pm = (src / 'pack.mcmeta') if tpl == src else (dst / 'pack.mcmeta')
         data = json.loads(pm.read_text())
         data['pack']['pack_format'] = args.pack_format
         data['pack']['max_format'] = [args.pack_format]
         pm.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
 
         out = dist / f'{root.name}_{new_name}.zip'
+        zip_root = src if tpl == src else dst
         with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
-            for p in sorted(dst.rglob('*')):
+            for p in sorted(zip_root.rglob('*')):
                 if p.is_file():
-                    z.write(p, p.relative_to(dst))
+                    z.write(p, p.relative_to(zip_root))
         print(f'Built {out}')
 
 if __name__ == '__main__':
