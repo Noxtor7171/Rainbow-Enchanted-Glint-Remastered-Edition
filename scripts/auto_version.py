@@ -52,9 +52,10 @@ def main():
             variant = parts[0] if len(parts) == 2 else tpl.name
             new_name = f'{variant}_1.21.9-{args.new_version}'
             dst = src / new_name
-        if dst.exists():
-            shutil.rmtree(dst)
-        shutil.copytree(tpl, dst)
+        if tpl != src:
+            if dst.exists():
+                shutil.rmtree(dst)
+            shutil.copytree(tpl, dst)
 
         # Safety: compare against template (only pack.mcmeta may change)
         if a:
