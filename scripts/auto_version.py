@@ -32,8 +32,12 @@ def main():
 
     # Each existing version dir is a template (e.g. 1.1_1.21.9-26.3 or Balanced_1.21.9-26.3)
     templates = [p for p in src.iterdir() if p.is_dir() and (p / 'pack.mcmeta').exists()]
-    if not templates:
+    flat = (src / 'pack.mcmeta').exists()  # single-src repos (e.g. Rainbow Glint)
+    if not templates and not flat:
         raise SystemExit('No source variant dirs with pack.mcmeta found in src/')
+
+    if flat:
+        templates = [src]
 
     for tpl in templates:
         # variant name = everything before the last '_' + game range; we replace
