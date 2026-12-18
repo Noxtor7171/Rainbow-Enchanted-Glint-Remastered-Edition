@@ -40,24 +40,33 @@ def main():
         templates = [src]
 
     for tpl in templates:
-        # variant name = everything before the last '_' + game range; we replace
-        # the trailing game range (1.21.9-26.3) with the new MC version.
-        parts = tpl.name.rsplit('_', 1)
-        variant = parts[0] if len(parts) == 2 else tpl.name
-        new_name = f'{variant}_1.21.9-{args.new_version}'
-        dst = src / new_name
+        if tpl == src:
+            # flat repo: variant from repo name, strip long suffix
+            variant = root.name.replace('Rainbow-Enchanted-Glint-Remastered-Edition', 'Glint')
+            new_name = f'{variant}_1.21.9-{args.new_version}'
+            # safety: no previous version dir to compare against — skip
+            dst = src
+            a = {}
+        else:
+            parts = tpl.name.rsplit('_', 1)
+            variant = parts[0] if len(parts) == 2 else tpl.name
+            new_name = f'{variant}_1.21.9-{args.new_version}'
+            dst = src / new_name
         if dst.exists():
             shutil.rmtree(dst)
         shutil.copytree(tpl, dst)
 
         # Safety: compare against template (only pack.mcmeta may change)
-        a, b = snap(tpl), snap(dst)
-        for k in set(a) | set(b):
-            if k == 'pack.mcmeta':
-                continue
-            if a.get(k) != b.get(k):
-                raise SystemExit(f'SAFETY: {tpl.name}: unexpected change in {k}')
-
+        if a:
+            b = snap(dst)
+            for k in set(a) | set(b):
+                if k == 'pack.mcmeta':
+                    continue
+                if a.get(k) != b.get(k):
+                    raise SystemExit(f'SAFETY: {tpl.name}: unexpected change in {k}')
+        else:
+            b = snap(dst)
+        dst = src / new_name
         pm = dst / 'pack.mcmeta'
         data = json.loads(pm.read_text())
         data['pack']['pack_format'] = args.pack_format
